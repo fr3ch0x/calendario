@@ -620,6 +620,18 @@
       border-radius: 3px;
     }
 
+    .modal-image.is-qr {
+      width: 190px;
+      height: 190px;
+      margin: 20px auto 0;
+      padding: 8px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--sage-pale);
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(48, 57, 48, .08);
+    }
+
     .modal-image.is-visible { display: block; }
 
     .modal-audio {
@@ -964,7 +976,16 @@
       21: { titulo: "Entrando en la recta final", mensaje: "Ya vamos por el día 21 y no sé en qué momento pasó tan rápido todo este mes, pero me encanta que lo hayamos ido compartiendo así, poquito a poco. Mirar hacia atrás y ver todas las casillas que ya abriste me hace pensar en lo bonito que ha sido este tiempo contigo, en los momentos buenos, en los días en que nos tocó hablar las cosas y en lo mucho que hemos crecido juntos. Ya falta poquito para que se acabe el calendario, pero lo que más me gusta es saber que lo nuestro apenas sigue sumando días."},
       22: { titulo: "Lo que significa cerrar el año contigo", mensaje: "Hoy es 22 y cada vez falta menos para Navidad, pero la verdad es que para mí el mejor regalo de este cierre de año ya lo tengo desde hace rato y eres tú. Me pone demasiado feliz saber que estamos terminando diciembre juntos, que nos tenemos el uno al otro y que hemos sabido construir algo tan real y tan nuestro. Quería dejarte esto hoy para recordarte que no hay mejor plan para estas fechas que tenerte cerquita y seguir disfrutando de tu compañía." },
       23: { titulo: "La víspera del final", mensaje: "Mañana es 24 y ya casi llegamos a la última casilla, así que hoy quería tomarme este espacio para agradecerte de verdad por todo lo que eres en mi vida. Gracias por tu cariño, por tu paciencia, por cada risa y por dejarme ser parte de tus días. No hace falta esperar a mañana para decirte lo mucho que te quiero y lo afortunado que me siento de tenerte a mi lado. Prepárate para mañana, porque este calendario se acaba, pero las ganas de seguir consintiéndote no se van a ningún lado." },
-      24: { titulo: "Feliz Navidad, amor", mensaje: "Que esta Navidad nos encuentre cerquita, con el corazón tranquilo y muchas razones para brindar. Te quiero hoy y todos los días." }
+      24: {
+        titulo: "Feliz Navidad, amor",
+        mensaje: "Llegamos al último día de este calendario, mi amor, y de verdad no encuentro palabras suficientes para agradecerte por haber caminado conmigo cada una de estas casillas. Que esta Navidad nos encuentre cerquita, con el corazón tranquilo y muchas razones para brindar. Todo lo que construimos este mes es solo un pedacito de lo que quiero seguir viviendo contigo.\n\nPero todavía falta la sorpresa final: escanea este código QR o toca el botón de abajo para abrir tu último regalo.",
+        imagen: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://fr3ch0x.github.io/calendario/dia24.html",
+        esQr: true,
+        enlace: {
+          url: "dia24.html",
+          texto: "Abrir sorpresa final del Día 24 ↗"
+        }
+      }
     };
 
     const STORAGE_DAYS = "adviento-amor-dias-abiertos-v1";
@@ -1207,12 +1228,13 @@
       modalMessage.textContent = sorpresa.mensaje;
       modalActions.replaceChildren();
 
-      modalImage.classList.remove("is-visible");
+      modalImage.classList.remove("is-visible", "is-qr");
       modalImage.removeAttribute("src");
       if (sorpresa.imagen) {
         modalImage.src = sorpresa.imagen;
-        modalImage.alt = sorpresa.titulo;
+        modalImage.alt = sorpresa.esQr ? "Código QR para abrir la sorpresa del día 24" : sorpresa.titulo;
         modalImage.classList.add("is-visible");
+        if (sorpresa.esQr) modalImage.classList.add("is-qr");
       }
 
       modalAudio.classList.remove("is-visible");
