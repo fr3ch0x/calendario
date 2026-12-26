@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Día 24 • Feliz 24, mi amor</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #020617;
+      --bg-mid: #051126;
+      --glow-blue: #38bdf8;
+      --glow-indigo: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 50% 0%, #0c2240 0%, var(--bg-mid) 40%, var(--bg-deep) 100%);
+      color: #f1f5f9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-serif-romantic {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Fondo de medusas bioluminiscentes en Canvas */
+    #jellyfish-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Efecto glassmorphism oscuro y sutil */
+    .glass-card {
+      background: rgba(8, 20, 42, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Brillo suave en título */
+    .hero-glow {
+      text-shadow: 0 0 28px rgba(56, 189, 248, 0.45), 0 0 60px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Marco Polaroid moderno */
+    .polaroid-frame {
+      background: linear-gradient(145deg, rgba(248, 250, 252, 0.96), rgba(226, 232, 240, 0.92));
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        0 0 30px rgba(56, 189, 248, 0.16);
+      transform: rotate(-1.2deg);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    .polaroid-frame:hover {
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.65),
+        0 0 42px rgba(56, 189, 248, 0.28);
+    }
+
+    /* Animación de pulso bioluminiscente */
+    @keyframes softPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.35), 0 0 36px rgba(56, 189, 248, 0.12);
+      }
+      50% {
+        box-shadow: 0 0 26px rgba(56, 189, 248, 0.6), 0 0 54px rgba(56, 189, 248, 0.25);
+      }
+    }
+
+    .btn-glow {
+      animation: softPulse 3.2s ease-in-out infinite;
+    }
+
+    /* Partículas / corazones al abrir el vale */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatUpFade 1.8s ease-out forwards;
+    }
+
+    @keyframes floatUpFade {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.8);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.35);
+      }
+    }
+
+    /* Animación de entrada del modal */
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-animate {
+      animation: modalIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-sky-400/30 selection:text-sky-100">
+
+  <!-- Canvas animado de medusas azules bioluminiscentes -->
+  <canvas id="jellyfish-canvas" aria-hidden="true"></canvas>
+
+  <!-- Contenido principal -->
+  <main class="relative z-10 w-full max-w-2xl mx-auto px-5 py-12 sm:py-16 space-y-12 sm:space-y-16">
+
+    <!-- 1. Encabezado / Hero -->
+    <header class="text-center space-y-5 pt-4">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-sky-400/30 bg-sky-950/40 backdrop-blur-md text-[11px] sm:text-xs font-medium tracking-[0.22em] text-sky-300 uppercase">
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+        DÍA 24 • GRAN FINAL
+      </div>
+
+      <h1 class="font-serif-romantic text-4xl sm:text-6xl font-semibold tracking-tight text-white hero-glow">
+        Feliz 24, mi amor
+      </h1>
+
+      <p class="text-sm sm:text-base text-slate-300/90 max-w-md mx-auto leading-relaxed font-light">
+        Llegaste a la última casilla del calendario, pero lo mejor de todo es que lo nuestro apenas sigue sumando días.
+      </p>
+
+      <div class="pt-2 flex justify-center">
+        <div class="w-16 h-px bg-gradient-to-r from-transparent via-sky-400/70 to-transparent"></div>
+      </div>
+    </header>
+
+    <!-- 2. Carta final del Día 24 -->
+    <section aria-labelledby="carta-titulo" class="glass-card rounded-3xl p-6 sm:p-10 space-y-5 relative overflow-hidden">
+      <!-- Destello decorativo en la esquina -->
+      <div class="absolute -top-20 -right-20 w-44 h-44 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="flex items-center gap-3">
+        <span class="text-sky-400 text-lg">✦</span>
+        <h2 id="carta-titulo" class="font-serif-romantic text-2xl sm:text-3xl text-sky-100">
+          Para cerrar este mes contigo
+        </h2>
+      </div>
+
+      <div class="space-y-4 text-slate-200/90 text-[15px] sm:text-base leading-relaxed font-light">
+        <p>
+          Llegaste al día 24 y no sabes lo bonito que se siente ver que fuiste abriendo cada casilla, cada nota y cada detalle que pensé para ti. Quería que el cierre no fuera solo un papel más, sino un rinconcito hecho a tu medida que pudieras guardar siempre en tu teléfono.
+        </p>
+        <p>
+          Gracias por este mes tan nuestro: por las risas tontas, por las charlas largas, por esos vales que te sacaron una sonrisa y hasta por los días en los que nos tocó hablar las cosas, porque incluso ahí seguimos eligiéndonos sin dejar que el ruido nos separe.
+        </p>
+        <p>
+          Entre canciones como <span class="text-sky-300 font-normal">“Lugar Seguro”</span> de Jhay Wheeler y la vibra de <span class="text-sky-300 font-normal">The Weeknd</span>, me vuelvo a dar cuenta de que eres ese espacio tranquilo al que siempre quiero volver. Gracias por ser mi buena suerte, mi calma y mi persona favorita para cerrar el año.
+        </p>
+        <p class="pt-2 text-sky-200 font-serif-romantic italic text-lg sm:text-xl">
+          Contigo, siempre. Feliz Navidad, mi vida.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Apartado especial para la foto (descargable) -->
+    <section aria-labelledby="foto-titulo" class="glass-card rounded-3xl p-6 sm:p-10 space-y-6 text-center">
+      <div class="space-y-1.5">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-sky-400/90 font-medium">Un recuerdo para guardar</p>
+        <h2 id="foto-titulo" class="font-serif-romantic text-2xl sm:text-3xl text-white">
+          Nuestra foto especial
+        </h2>
+      </div>
+
+      <!-- Marco Polaroid -->
+      <div class="flex justify-center py-2">
+        <div class="polaroid-frame rounded-2xl p-3.5 pb-6 w-full max-w-[300px] sm:max-w-[320px]">
+          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-slate-900">
+            <!-- 
+              INSTRUCCIÓN PARA REEMPLAZAR LA FOTO:
+              Cambia el atributo src="foto-especial.jpg" por el nombre de tu imagen
+              en la misma carpeta (o una URL pública).
+            -->
+            <img
+              id="special-photo"
+              src="foto-especial.jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x750/082f49/bae6fd?text=Tu+Foto+Especial+%E2%9C%A6';"
+              alt="Nuestra foto especial del Día 24"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="mt-4 flex items-center justify-between px-1 text-slate-800">
+            <span class="font-serif-romantic italic text-sm sm:text-base">24 de diciembre</span>
+            <span class="text-xs font-medium tracking-wider text-sky-700">✦ SIEMPRE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de Descarga y Previsualización -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <a
+          id="download-photo-btn"
+          href="foto-especial.jpg"
+          download="nuestra-foto-dia-24.jpg"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-all btn-glow active:scale-95"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          Descargar foto
+        </a>
+
+        <label
+          for="photo-upload"
+          class="w-full sm:w-auto cursor-pointer inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl border border-sky-400/30 bg-sky-950/40 hover:bg-sky-900/50 text-sky-200 font-medium text-sm transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          Cargar / Previsualizar mi foto
+        </label>
+        <input id="photo-upload" type="file" accept="image/*" class="hidden" />
+      </div>
+
+      <p class="text-[12px] text-slate-400/80 max-w-sm mx-auto leading-relaxed">
+        Nota: Para dejar tu foto fija al subir esta página, coloca el archivo junto a este HTML con el nombre <code class="text-sky-300/90 bg-sky-950/60 px-1.5 py-0.5 rounded">foto-especial.jpg</code> (o edita el <code class="text-sky-300/90 bg-sky-950/60 px-1.5 py-0.5 rounded">src</code> en el código).
+      </p>
+    </section>
+
+    <!-- 4. Banda sonora de nuestro calendario -->
+    <section aria-labelledby="musica-titulo" class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-sky-400/90 font-medium">Banda sonora</p>
+          <h2 id="musica-titulo" class="font-serif-romantic text-2xl text-white">
+            Canciones del calendario
+          </h2>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Canción 1 -->
+        <a
+          href="https://open.spotify.com/search/Lugar%20Seguro%20Jhay%20Wheeler"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/50 border border-slate-700/40 hover:border-sky-400/40 hover:bg-sky-950/35 transition-all"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500/30 to-indigo-600/30 border border-sky-400/20 flex items-center justify-center text-sky-200 font-semibold text-xs">
+              01
+            </div>
+            <div>
+              <p class="text-sm sm:text-base font-medium text-slate-100 group-hover:text-sky-200 transition-colors">
+                Lugar Seguro
+              </p>
+              <p class="text-xs text-slate-400">Jhay Wheeler</p>
+            </div>
+          </div>
+          <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-sky-500/10 text-sky-300 border border-sky-400/20 group-hover:bg-sky-400 group-hover:text-slate-950 transition-all">
+            Escuchar ↗
+          </span>
+        </a>
+
+        <!-- Canción 2 -->
+        <a
+          href="https://open.spotify.com/search/Die%20For%20You%20The%20Weeknd"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/50 border border-slate-700/40 hover:border-sky-400/40 hover:bg-sky-950/35 transition-all"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500/30 to-rose-500/25 border border-sky-400/20 flex items-center justify-center text-sky-200 font-semibold text-xs">
+              02
+            </div>
+            <div>
+              <p class="text-sm sm:text-base font-medium text-slate-100 group-hover:text-sky-200 transition-colors">
+                Die For You
+              </p>
+              <p class="text-xs text-slate-400">The Weeknd</p>
+            </div>
+          </div>
+          <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-sky-500/10 text-sky-300 border border-sky-400/20 group-hover:bg-sky-400 group-hover:text-slate-950 transition-all">
+            Escuchar ↗
+          </span>
+        </a>
+
+        <!-- Canción 3 -->
+        <a
+          href="https://open.spotify.com/search/Earned%20It%20The%20Weeknd"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/50 border border-slate-700/40 hover:border-sky-400/40 hover:bg-sky-950/35 transition-all"
+        >
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500/30 to-slate-600/40 border border-sky-400/20 flex items-center justify-center text-sky-200 font-semibold text-xs">
+              03
+            </div>
+            <div>
+              <p class="text-sm sm:text-base font-medium text-slate-100 group-hover:text-sky-200 transition-colors">
+                Earned It
+              </p>
+              <p class="text-xs text-slate-400">The Weeknd</p>
+            </div>
+          </div>
+          <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-sky-500/10 text-sky-300 border border-sky-400/20 group-hover:bg-sky-400 group-hover:text-slate-950 transition-all">
+            Escuchar ↗
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. Detalle interactivo final -->
+    <section class="text-center space-y-5 pt-2 pb-8">
+      <p class="text-sm text-slate-300/80">
+        Antes de irte, te guardé un último detalle aquí abajo...
+      </p>
+
+      <button
+        id="open-voucher-btn"
+        type="button"
+        class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-400 hover:to-cyan-300 text-slate-950 font-semibold text-base tracking-wide transition-all btn-glow active:scale-95"
+      >
+        <span>✦</span>
+        Abrir tu último vale
+        <span>✦</span>
+      </button>
+    </section>
+
+    <!-- Pie de página minimalista -->
+    <footer class="text-center text-xs text-slate-500 pb-6">
+      Hecho con cariño para ti • Día 24
+    </footer>
+  </main>
+
+  <!-- Modal / Tarjeta del Vale Maestro -->
+  <div
+    id="voucher-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-slate-950/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="voucher-title"
+  >
+    <div class="modal-animate relative w-full max-w-md glass-card rounded-3xl p-7 sm:p-9 text-center space-y-5 border border-sky-400/40">
+      <!-- Botón cerrar -->
+      <button
+        id="close-voucher-btn"
+        type="button"
+        aria-label="Cerrar vale"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/70 border border-slate-700/60 text-slate-300 hover:text-white hover:border-sky-400/50 flex items-center justify-center transition-colors"
+      >
+        ✕
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-[11px] tracking-[0.2em] text-sky-300 uppercase">
+        Edición Día 24
+      </div>
+
+      <h3 id="voucher-title" class="font-serif-romantic text-3xl text-white hero-glow">
+        Vale Maestro
+      </h3>
+
+      <div class="py-4 px-5 rounded-2xl bg-slate-950/55 border border-dashed border-sky-400/45 space-y-2">
+        <p class="text-sky-200 text-lg font-medium leading-snug">
+          Una cita planeada de principio a fin, o lo que tú pidas hoy
+        </p>
+        <p class="text-xs text-slate-400">
+          Válido cuando tú quieras • Sin fecha de vencimiento
+        </p>
+      </div>
+
+      <p class="text-sm text-slate-300/90 leading-relaxed font-light">
+        Solo dime el día y la hora, o mándame una captura de este vale. Tu deseo es mi orden, hoy y siempre.
+      </p>
+
+      <button
+        id="accept-voucher-btn"
+        type="button"
+        class="w-full py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-all active:scale-95"
+      >
+        ¡Lo quiero usar! 💙
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts: Medusas en Canvas, Carga/Descarga de Foto y Modal con Brillos -->
+  <script>
+    // 1. Animación de medusas azules bioluminiscentes en Canvas
+    (function initJellyfishCanvas() {
+      const canvas = document.getElementById('jellyfish-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let jellies = [];
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      class Jellyfish {
+        constructor() {
+          this.reset(true);
+        }
+
+        reset(initial = false) {
+          this.x = Math.random() * width;
+          this.y = initial ? Math.random() * height : height + 80;
+          this.size = 18 + Math.random() * 26;
+          this.speedY = 0.25 + Math.random() * 0.4;
+          this.swayAmp = 12 + Math.random() * 18;
+          this.swayFreq = 0.004 + Math.random() * 0.005;
+          this.phase = Math.random() * Math.PI * 2;
+          this.opacity = 0.14 + Math.random() * 0.2;
+          this.hue = 195 + Math.random() * 20; // Azul cielo bioluminiscente
+          this.tentacles = 4 + Math.floor(Math.random() * 3);
+        }
+
+        update(time) {
+          const pulse = Math.sin(time * 0.0025 + this.phase);
+          this.y -= this.speedY + Math.max(0, pulse * 0.18);
+          this.x += Math.sin(time * this.swayFreq + this.phase) * 0.25;
+
+          if (this.y < -120) {
+            this.reset(false);
+          }
+        }
+
+        draw(time) {
+          const pulse = Math.sin(time * 0.0025 + this.phase) * 0.12;
+          const rX = this.size * (1 + pulse);
+          const rY = this.size * 0.72 * (1 - pulse * 0.6);
+
+          ctx.save();
+          ctx.translate(this.x, this.y);
+
+          // Halo bioluminiscente suave
+          const glow = ctx.createRadialGradient(0, 0, rY * 0.2, 0, 0, rX * 2.2);
+          glow.addColorStop(0, `hsla(${this.hue}, 95%, 65%, ${this.opacity * 0.55})`);
+          glow.addColorStop(1, `hsla(${this.hue}, 95%, 60%, 0)`);
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(0, 0, rX * 2.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Tentáculos fluidos
+          ctx.strokeStyle = `hsla(${this.hue}, 95%, 72%, ${this.opacity * 0.75})`;
+          ctx.lineWidth = 1.2;
+          for (let i = 0; i < this.tentacles; i++) {
+            const offset = ((i / (this.tentacles - 1)) - 0.5) * rX * 1.1;
+            const len = this.size * (1.7 + (i % 2) * 0.65);
+            ctx.beginPath();
+            ctx.moveTo(offset, rY * 0.2);
+            const wave1 = Math.sin(time * 0.003 + this.phase + i) * 7;
+            const wave2 = Math.cos(time * 0.0022 + this.phase + i) * 9;
+            ctx.bezierCurveTo(
+              offset + wave1, len * 0.4,
+              offset - wave2, len * 0.75,
+              offset + wave1 * 0.6, len
+            );
+            ctx.stroke();
+          }
+
+          // Campana de la medusa
+          const bellGrad = ctx.createRadialGradient(0, -rY * 0.25, 2, 0, 0, rX);
+          bellGrad.addColorStop(0, `hsla(${this.hue}, 100%, 82%, ${this.opacity * 1.15})`);
+          bellGrad.addColorStop(0.6, `hsla(${this.hue}, 90%, 58%, ${this.opacity * 0.7})`);
+          bellGrad.addColorStop(1, `hsla(${this.hue}, 90%, 45%, ${this.opacity * 0.15})`);
+
+          ctx.fillStyle = bellGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, rX, Math.PI, 0, false);
+          ctx.quadraticCurveTo(0, rY * 0.55, -rX, 0);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.restore();
+        }
+      }
+
+      class AmbientDot {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.r = 0.8 + Math.random() * 1.6;
+          this.vy = 0.12 + Math.random() * 0.22;
+          this.alpha = 0.15 + Math.random() * 0.4;
+          this.phase = Math.random() * Math.PI * 2;
+        }
+        update() {
+          this.y -= this.vy;
+          if (this.y < -10) {
+            this.y = height + 10;
+            this.x = Math.random() * width;
+          }
+        }
+        draw(time) {
+          const twinkle = 0.6 + 0.4 * Math.sin(time * 0.002 + this.phase);
+          ctx.fillStyle = `rgba(125, 211, 252, ${this.alpha * twinkle})`;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function setup() {
+        resize();
+        const jellyCount = Math.min(8, Math.max(4, Math.floor(width / 190)));
+        jellies = Array.from({ length: jellyCount }, () => new Jellyfish());
+        particles = Array.from({ length: 34 }, () => new AmbientDot());
+      }
+
+      function animate(time) {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.update();
+          p.draw(time);
+        }
+        for (const j of jellies) {
+          j.update(time);
+          j.draw(time);
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('load', () => {
+        setup();
+        requestAnimationFrame(animate);
+      });
+    })();
+
+    // 2. Previsualización y descarga de la foto especial
+    (function initPhotoHandler() {
+      const uploadInput = document.getElementById('photo-upload');
+      const photoImg = document.getElementById('special-photo');
+      const downloadBtn = document.getElementById('download-photo-btn');
+
+      if (!uploadInput || !photoImg || !downloadBtn) return;
+
+      uploadInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target.result;
+          photoImg.src = dataUrl;
+          downloadBtn.href = dataUrl;
+          downloadBtn.download = file.name || 'nuestra-foto-dia-24.jpg';
+        };
+        reader.readAsDataURL(file);
+      });
+    })();
+
+    // 3. Modal interactivo del "Vale Maestro" con brillos / corazones azules
+    (function initVoucherModal() {
+      const openBtn = document.getElementById('open-voucher-btn');
+      const closeBtn = document.getElementById('close-voucher-btn');
+      const acceptBtn = document.getElementById('accept-voucher-btn');
+      const modal = document.getElementById('voucher-modal');
+
+      function spawnSparkles(originX, originY) {
+        const symbols = ['✦', '💙', '•', '✨'];
+        for (let i = 0; i < 20; i++) {
+          const el = document.createElement('span');
+          el.className = 'sparkle-particle text-sky-300 text-lg select-none';
+          el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 60 + Math.random() * 140;
+          const tx = `${Math.cos(angle) * dist}px`;
+          const ty = `${Math.sin(angle) * dist - 50}px`;
+
+          el.style.left = `${originX}px`;
+          el.style.top = `${originY}px`;
+          el.style.setProperty('--tx', tx);
+          el.style.setProperty('--ty', ty);
+          document.body.appendChild(el);
+
+          setTimeout(() => el.remove(), 1850);
+        }
+      }
+
+      function openModal(e) {
+        if (!modal) return;
+        const rect = openBtn.getBoundingClientRect();
+        spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (acceptBtn) {
+        acceptBtn.addEventListener('click', () => {
+          const rect = acceptBtn.getBoundingClientRect();
+          spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          acceptBtn.textContent = 'Vale guardado para ti 💙';
+          setTimeout(closeModal, 950);
+        });
+      }
+
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
